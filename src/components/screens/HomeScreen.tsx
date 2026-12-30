@@ -16,7 +16,9 @@ export function HomeScreen() {
         <p className="mr-auto flex min-w-0 items-center gap-2 text-2xl font-bold" aria-label={`Gwiazdki: ${stars}`}>
           <Star className="size-9" /> {stars}
         </p>
-        <Button icon="sticker" className="max-sm:px-3" onClick={() => navigate('/naklejki')}>Naklejki</Button>
+        <Button icon="sticker" className="max-sm:size-14 max-sm:px-0" onClick={() => navigate('/naklejki')}>
+          <span className="max-sm:sr-only">Naklejki</span>
+        </Button>
         <IconButton icon="people" label="Zmień dziecko" onClick={() => selectProfile(null)} />
         <IconButton icon="settings" label="Ustawienia" onClick={() => navigate('/ustawienia')} />
       </header>

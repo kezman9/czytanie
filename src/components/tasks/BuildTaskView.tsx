@@ -6,7 +6,7 @@ import { Button } from '../ui/Button'
 import { SyllableBreakdown } from '../ui/SyllableBreakdown'
 import { TaskLayout } from './TaskLayout'
 
-const tileSize = 'min-h-18 min-w-18 rounded-2xl px-4 text-3xl font-bold sm:min-h-20 sm:min-w-20 sm:text-4xl'
+const tileSize = 'min-h-18 min-w-18 rounded-2xl px-4 text-3xl font-bold sm:min-h-20 sm:min-w-20 sm:text-4xl md:min-h-26 md:min-w-26 md:text-5xl'
 
 function PieceTile({ piece, label, used, hinted, swaying, onTap }: {
   piece: Piece; label: string; used: boolean; hinted: boolean; swaying: boolean; onTap(): void
@@ -25,7 +25,7 @@ function Slot({ index, children }: { index: number; children: ReactNode }) {
   const { setNodeRef, isOver } = useDroppable({ id: index, disabled: !!children })
   return (
     <div ref={setNodeRef} data-testid="slot"
-      className={children ? '' : `border-4 border-dashed ${tileSize} ${isOver ? 'border-accent bg-accent-soft' : 'border-line'}`}>
+      className={children ? '' : `border-4 border-dashed ${tileSize} ${isOver ? 'border-accent bg-accent-soft' : 'border-muted'}`}>
       {children}
     </div>
   )

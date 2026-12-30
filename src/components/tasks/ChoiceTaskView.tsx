@@ -51,12 +51,12 @@ export function ChoiceTaskView({ task, onDone }: { task: ChoiceTask; onDone(): v
           </>
         )}
         {prompt.type === 'join' && (
-          <div className={`flex items-center text-6xl font-bold transition-all duration-500 sm:text-7xl ${done ? 'gap-0' : 'gap-4'}`}>
+          <div className={`flex items-center text-6xl font-bold transition-all duration-500 sm:text-7xl md:text-8xl ${done ? 'gap-0' : 'gap-4'}`}>
             {prompt.parts.map((part, i) => (
               <div key={part} className="contents">
                 {i === 1 && !done && <span aria-hidden="true" className="text-4xl text-muted">+</span>}
                 <button type="button" onClick={() => listen('phoneme', part)}
-                  className={`min-h-28 min-w-24 px-5 shadow-tile sm:min-h-32 sm:min-w-28 ${i ? 'bg-syl-b' : 'bg-syl-a'} ${done ? (i ? 'rounded-r-3xl' : 'rounded-l-3xl') : 'rounded-3xl'}`}>
+                  className={`min-h-28 min-w-24 px-5 shadow-tile sm:min-h-32 sm:min-w-28 md:min-h-44 md:min-w-40 ${i ? 'bg-syl-b' : 'bg-syl-a'} ${done ? (i ? 'rounded-r-3xl' : 'rounded-l-3xl') : 'rounded-3xl'}`}>
                   {format(part)}
                 </button>
               </div>
@@ -76,12 +76,12 @@ export function ChoiceTaskView({ task, onDone }: { task: ChoiceTask; onDone(): v
           <Button variant="primary" icon="next" className="min-h-16 px-8 text-2xl" onClick={onDone}>Dalej</Button>
         </div>
       ) : (
-        <div className={`grid w-full max-w-md gap-4 ${kind === 'word' ? 'grid-cols-1' : task.options.length === 4 ? 'grid-cols-2' : 'grid-cols-3 landscape:grid-cols-1'}`}>
+        <div className={`grid w-full max-w-md gap-4 md:max-w-xl md:gap-5 ${kind === 'word' ? 'grid-cols-1' : task.options.length === 4 ? 'grid-cols-2' : 'grid-cols-3 landscape:grid-cols-1'}`}>
           {task.options.map((o) => {
             const isWrong = wrong.includes(o.id)
             return (
               <button key={o.id} type="button" disabled={isWrong} onClick={() => onChoose(o.id, o.text)}
-                className={`min-h-20 rounded-3xl border-4 px-3 font-bold shadow-tile transition-opacity active:translate-y-0.5 sm:min-h-24 ${kind === 'word' ? 'text-3xl sm:text-4xl' : 'text-4xl sm:text-5xl'} ${o.id === hintId ? 'animate-invite border-hint-line bg-hint' : 'border-line bg-card'} ${isWrong ? 'opacity-40' : ''} ${o.id === swaying ? 'animate-sway' : ''}`}>
+                className={`min-h-20 rounded-3xl border-4 px-3 font-bold shadow-tile transition-opacity active:translate-y-0.5 sm:min-h-24 md:min-h-30 ${kind === 'word' ? 'text-3xl sm:text-4xl md:text-5xl' : 'text-4xl sm:text-5xl md:text-6xl'} ${o.id === hintId ? 'animate-invite border-hint-line bg-hint' : 'border-line bg-card'} ${isWrong ? 'opacity-40' : ''} ${o.id === swaying ? 'animate-sway' : ''}`}>
                 {format(o.text)}
               </button>
             )

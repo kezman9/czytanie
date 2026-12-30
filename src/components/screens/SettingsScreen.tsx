@@ -16,7 +16,7 @@ const kindNames: Record<DifficultyKind, string> = { phoneme: 'głoska', syllable
 
 function Section({ title, children }: { title: string; children: ReactNode }) {
   return (
-    <section className="flex flex-col gap-4 rounded-3xl bg-card p-5 shadow-tile">
+    <section className="flex min-w-0 flex-col gap-4 rounded-3xl bg-card p-5 shadow-tile">
       <h2 className="text-2xl font-bold">{title}</h2>
       {children}
     </section>
@@ -55,7 +55,7 @@ export function SettingsScreen() {
           Nie udało się zapisać postępów w pamięci urządzenia. Sprawdź wolne miejsce i czy przeglądarka nie działa w trybie prywatnym.
         </p>
       )}
-      <main className="grid items-start gap-5 md:grid-cols-2">
+      <main className="grid grid-cols-1 items-start gap-5 md:grid-cols-2">
         <Section title={`Czytanie: ${profile!.name}`}>
           <Choices<LetterCase> label="Wielkość liter" value={reading.letterCase}
             options={[['upper', 'WIELKIE'], ['lower', 'małe'], ['natural', 'Jak w książce']]}
@@ -76,7 +76,7 @@ export function SettingsScreen() {
             <label className="flex flex-col gap-1 text-lg">
               Głos
               <select value={device.voiceUri ?? voices[0]!.uri} onChange={(e) => updateDevice({ voiceUri: e.target.value })}
-                className="min-h-14 rounded-2xl border-2 border-line bg-page px-3">
+                className="min-h-14 w-full min-w-0 rounded-2xl border-2 border-line bg-page px-3">
                 {voices.map((v) => <option key={v.uri} value={v.uri}>{v.name}</option>)}
               </select>
             </label>

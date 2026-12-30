@@ -19,7 +19,7 @@ Krok jest ukończony, gdy przechodzą testy jego modułu, `npm run lint` i `npm 
 
 ## Status
 
-Ukończone: 1–10.
+Ukończone: 1–12. Do sprawdzenia przez człowieka: brzmienie lektora i przeciąganie na prawdziwym tablecie.
 
 ## Później
 
