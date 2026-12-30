@@ -24,7 +24,7 @@ export function ProfileForm({ initial, submitLabel, onSubmit, onCancel }: Props)
       </label>
       <fieldset>
         <legend className="mb-2 text-lg">Twój kot</legend>
-        <div className="grid grid-cols-4 gap-2 sm:gap-3">
+        <div className="grid grid-cols-4 gap-2 sm:grid-cols-5 sm:gap-3">
           {(Object.keys(catNames) as CatColor[]).map((c) => (
             <button key={c} type="button" aria-label={catNames[c]} aria-pressed={c === color} onClick={() => setColor(c)}
               className={`grid min-h-16 place-items-center rounded-2xl border-4 bg-page p-1 ${c === color ? 'border-accent' : 'border-transparent'}`}>

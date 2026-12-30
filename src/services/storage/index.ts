@@ -8,7 +8,14 @@ export const BACKUP_KEY = `${STORAGE_KEY}.uszkodzone`
 export const RATE = { min: 0.5, max: 1.1, step: 0.1, default: 0.8 } as const
 export const NAME_MAX_LENGTH = 16
 
-const CAT_COLORS: readonly CatColor[] = ['ginger', 'gray', 'black', 'cream']
+// Record wymusza w kompilacji, że żaden kot nie zostanie pominięty przy odczycie.
+const CAT_COLOR_SET: Record<CatColor, true> = {
+  ginger: true, gray: true, black: true, cream: true, white: true,
+  siamese: true, tuxedo: true, calico: true, chocolate: true, spotted: true,
+  blue: true, pink: true, mint: true, lavender: true, bow: true,
+  glasses: true, scarf: true, crown: true, flower: true, cap: true,
+}
+export const CAT_COLORS = Object.keys(CAT_COLOR_SET) as readonly CatColor[]
 const KINDS: readonly DifficultyKind[] = ['phoneme', 'syllable', 'word']
 
 export const emptyProgress = (): Progress => ({ stars: {}, stickers: [], difficulty: {} })

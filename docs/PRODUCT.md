@@ -31,7 +31,7 @@ Wszystko jest otwarte. Kot poleca następny krok: pierwsze ćwiczenie ze ścież
 
 ## Profile i prywatność
 
-Profil to imię lub pseudonim i kolor kota. Postępy i ustawienia czytania są osobne dla profilu; motyw, głos i tempo są wspólne dla urządzenia. Dane zostają w `localStorage`.
+Profil to imię lub pseudonim i jeden z 20 kotów. Profil usuwa się tylko w Ustawieniach, po potwierdzeniu, żeby dziecko nie zrobiło tego przypadkiem. Postępy i ustawienia czytania są osobne dla profilu; motyw, głos i tempo są wspólne dla urządzenia. Dane zostają w `localStorage`.
 
 ## Poza zakresem tej wersji
 

@@ -1,5 +1,5 @@
 import { describe, expect, it } from 'vitest'
-import { BACKUP_KEY, createRepository, defaultAppData, parseAppData, STORAGE_KEY } from '.'
+import { BACKUP_KEY, CAT_COLORS, createRepository, defaultAppData, parseAppData, STORAGE_KEY } from '.'
 
 const memory = (initial: Record<string, string> = {}) => {
   const map = new Map(Object.entries(initial))
@@ -17,6 +17,11 @@ const valid = { version: 1, activeProfileId: 'p1', profiles: [profile], device: 
 
 describe('parseAppData', () => {
   it('zachowuje poprawne dane', () => expect(parseAppData(valid)).toEqual(valid))
+  it('zachowuje każdego z 20 kotów', () => {
+    expect(CAT_COLORS).toHaveLength(20)
+    const profiles = CAT_COLORS.map((catColor) => ({ ...profile, id: catColor, catColor }))
+    expect(parseAppData({ ...valid, profiles }).profiles.map((p) => p.catColor)).toEqual(CAT_COLORS)
+  })
   it.each([[null], ['tekst'], [[]], [{ profiles: 'nie' }]])('dla %j zwraca domyślne', (v) =>
     expect(parseAppData(v)).toEqual(defaultAppData()))
   it('naprawia pojedyncze pola i zachowuje resztę', () => {

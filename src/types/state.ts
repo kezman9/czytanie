@@ -1,6 +1,11 @@
 import type { LetterCase } from './content'
 
-export type CatColor = 'ginger' | 'gray' | 'black' | 'cream'
+/** Wygląd kota. Wartości trafiają do zapisu, więc istniejących nie zmieniaj ani nie usuwaj. */
+export type CatColor =
+  | 'ginger' | 'gray' | 'black' | 'cream' | 'white'
+  | 'siamese' | 'tuxedo' | 'calico' | 'chocolate' | 'spotted'
+  | 'blue' | 'pink' | 'mint' | 'lavender' | 'bow'
+  | 'glasses' | 'scarf' | 'crown' | 'flower' | 'cap'
 export type ThemePreference = 'light' | 'dark' | 'system'
 export type DifficultyKind = 'phoneme' | 'syllable' | 'word'
 
