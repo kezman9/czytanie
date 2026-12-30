@@ -1,0 +1,87 @@
+@import 'tailwindcss';
+
+:root {
+  color-scheme: light;
+  --page: #e8f0ec;
+  --card: #fffefa;
+  --ink: #21363a;
+  --muted: #52686a;
+  --line: #c3d3cd;
+  --accent: #1f6f63;
+  --on-accent: #ffffff;
+  --accent-soft: #d3e7df;
+  --star: #e9a11b;
+  --hint: #ffe2a3;
+  --hint-line: #b97806;
+  --syl-a: #d9ebf7;
+  --syl-b: #fbe3d6;
+  --shadow: 0 3px 0 rgb(33 54 58 / 0.14);
+}
+:root[data-theme='dark'] {
+  color-scheme: dark;
+  --page: #14232a;
+  --card: #1f333b;
+  --ink: #eef4ef;
+  --muted: #a9bebc;
+  --line: #3b545c;
+  --accent: #7fd0bd;
+  --on-accent: #10292a;
+  --accent-soft: #28484b;
+  --star: #f5c04f;
+  --hint: #5e4a1a;
+  --hint-line: #f5c04f;
+  --syl-a: #27485e;
+  --syl-b: #5b3d35;
+  --shadow: 0 3px 0 rgb(0 0 0 / 0.35);
+}
+
+@theme inline {
+  --color-page: var(--page);
+  --color-card: var(--card);
+  --color-ink: var(--ink);
+  --color-muted: var(--muted);
+  --color-line: var(--line);
+  --color-accent: var(--accent);
+  --color-on-accent: var(--on-accent);
+  --color-accent-soft: var(--accent-soft);
+  --color-star: var(--star);
+  --color-hint: var(--hint);
+  --color-hint-line: var(--hint-line);
+  --color-syl-a: var(--syl-a);
+  --color-syl-b: var(--syl-b);
+  --shadow-tile: var(--shadow);
+  --font-sans: 'Andika', 'Trebuchet MS', sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Noto Color Emoji';
+  --animate-arrive: arrive 0.45s ease-out both;
+  --animate-sway: sway 0.4s ease-in-out;
+  --animate-invite: invite 1.8s ease-in-out infinite;
+
+  @keyframes arrive {
+    from { opacity: 0; transform: translateY(10px) scale(0.96); }
+  }
+  @keyframes sway {
+    30% { transform: translateX(-6px); }
+    65% { transform: translateX(5px); }
+  }
+  @keyframes invite {
+    50% { transform: scale(1.05); }
+  }
+}
+
+@layer base {
+  body {
+    @apply bg-page font-sans text-ink antialiased;
+    overscroll-behavior: none;
+    -webkit-tap-highlight-color: transparent;
+  }
+  button { @apply cursor-pointer select-none; touch-action: manipulation; }
+  button:disabled { @apply cursor-default; }
+  :focus-visible { outline: 4px solid var(--accent); outline-offset: 3px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

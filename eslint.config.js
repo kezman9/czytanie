@@ -4,10 +4,10 @@ import tseslint from 'typescript-eslint'
 
 // Granice modułów. Opis: docs/ARCHITECTURE.md
 const layers = {
-  types: '**/types/**',
-  data: '**/data/**',
-  hooks: '**/hooks/**',
-  components: '**/components/**',
+  // Oba wzorce: import przez index ('../data') i konkretnego pliku ('../data/words').
+  data: ['**/data', '**/data/**'],
+  hooks: ['**/hooks', '**/hooks/**'],
+  components: ['**/components', '**/components/**'],
   text: ['**/text', '**/text/**'],
   exercises: ['**/exercises', '**/exercises/**'],
   progress: ['**/progress', '**/progress/**'],
@@ -20,7 +20,7 @@ const services = ['text', 'exercises', 'progress', 'storage', 'speech']
 const forbid = (files, group, message) => ({
   files: [files],
   ignores: ['**/*.test.{ts,tsx}'],
-  rules: { 'no-restricted-imports': ['error', { patterns: [{ group: group.flat(), message }] }] },
+  rules: { 'no-restricted-imports': ['error', { patterns: [{ group: group.flat(2), message }] }] },
 })
 const others = (self, allowed = []) =>
   services.filter((s) => s !== self && !allowed.includes(s)).map((s) => layers[s])
@@ -29,7 +29,7 @@ export default tseslint.config(
   { ignores: ['dist', 'dev-dist', 'coverage', 'node_modules'] },
   js.configs.recommended,
   ...tseslint.configs.recommended,
-  { files: ['scripts/**'], languageOptions: { globals: { console: 'readonly', URL: 'readonly' } } },
+  { files: ['scripts/**'], languageOptions: { globals: { Buffer: 'readonly', console: 'readonly', URL: 'readonly' } } },
   {
     files: ['src/**/*.{ts,tsx}'],
     plugins: { 'react-hooks': reactHooks },

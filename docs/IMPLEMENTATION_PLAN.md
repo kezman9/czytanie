@@ -19,7 +19,7 @@ Krok jest ukończony, gdy przechodzą testy jego modułu, `npm run lint` i `npm 
 
 ## Status
 
-Ukończone: 1–3.
+Ukończone: 1–10.
 
 ## Później
 

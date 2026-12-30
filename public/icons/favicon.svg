@@ -1,0 +1,12 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 200"><rect width="200" height="200" rx="44" fill="#1f6f63"/><g transform="translate(18 18) scale(0.82)">
+  <path d="M48 66L44 16l38 22zM152 66l4-50-38 22z" fill="#e79a55"/>
+  <path d="M56 50l-2-18 17 10zM144 50l2-18-17 10z" fill="#f0a8a0"/>
+  <ellipse cx="100" cy="84" rx="62" ry="52" fill="#e79a55"/>
+  <path d="M100 33v18M84 36l3 14M116 36l-3 14" stroke="#c8743a" stroke-width="7" stroke-linecap="round"/>
+  <ellipse cx="100" cy="104" rx="29" ry="21" fill="#fdeedb"/>
+  <ellipse cx="73" cy="82" rx="8" ry="10" fill="#26323a"/><ellipse cx="127" cy="82" rx="8" ry="10" fill="#26323a"/>
+  <circle cx="76" cy="78" r="3" fill="#fff"/><circle cx="130" cy="78" r="3" fill="#fff"/>
+  <path d="M93 95h14l-7 8z" fill="#d9766f"/>
+  <path d="M100 103q-8 12-16 4M100 103q8 12 16 4" fill="none" stroke="#26323a" stroke-width="4" stroke-linecap="round"/>
+  <path d="M100 142c-20-13-46-14-68-7v44c22-7 48-6 68 7 20-13 46-14 68-7v-44c-22-7-48-6-68 7z" fill="#fffdf6"/>
+  <path d="M100 142v44M46 150q22-3 40 5M46 163q22-3 40 5M154 150q-22-3-40 5M154 163q-22-3-40 5" fill="none" stroke="#1f6f63" stroke-width="5" stroke-linecap="round"/></g></svg>
