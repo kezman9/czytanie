@@ -1,5 +1,5 @@
 import { findActivity, navigate, useApp, useCatalog } from '../../hooks'
-import { Button, IconButton } from '../ui/Button'
+import { Button, IconButton, PolanaLink } from '../ui/Button'
 import { Cat } from '../ui/Cat'
 import { Star } from '../ui/Icon'
 
@@ -12,7 +12,8 @@ export function HomeScreen() {
   const tier = activity.tiers.find((t) => t.tier === recommended.tier)!
   return (
     <div className="mx-auto flex min-h-dvh max-w-5xl flex-col gap-6 px-4 pt-[max(1rem,env(safe-area-inset-top))] pb-[max(1.5rem,env(safe-area-inset-bottom))] sm:px-8">
-      <header className="flex items-center gap-3">
+      <header className="flex items-center gap-3 max-[27rem]:gap-2">
+        <PolanaLink />
         <p className="mr-auto flex min-w-0 items-center gap-2 text-2xl font-bold" aria-label={`Gwiazdki: ${stars}`}>
           <Star className="size-9" /> {stars}
         </p>

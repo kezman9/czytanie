@@ -34,6 +34,20 @@ describe('profil', () => {
   })
 })
 
+describe('powrót do Polany', () => {
+  const link = () => screen.queryByRole('link', { name: 'Wróć do Polany' })
+  it('jest na ekranie startowym, a nie ma go w trakcie rundy', () => {
+    render(<App />)
+    expect(link()?.getAttribute('href')).toBe('https://kezman9.github.io/')
+    cleanup()
+    seed()
+    render(<App />)
+    expect(link()).toBeTruthy()
+    go('#/gra/join/1')
+    expect(link()).toBeNull()
+  })
+})
+
 describe('pełne rundy', () => {
   it('łączenie liter: 5 zadań daje gwiazdkę i naklejkę', async () => {
     seed()

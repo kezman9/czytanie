@@ -25,6 +25,7 @@ Stan prac: `docs/IMPLEMENTATION_PLAN.md`.
 7. Cel dotykowy ma co najmniej 56 px. Każda animacja respektuje `prefers-reduced-motion`.
 8. Nazwy w kodzie są po angielsku, teksty interfejsu po polsku.
 9. `.env` zawiera token. Nie wypisuj go, nie commituj i nie używaj w kodzie aplikacji.
+10. Domek na ekranie startowym prowadzi do Polany (https://kezman9.github.io/), wspólnej strony z grami. Zostaw go tam i nie dodawaj w trakcie gry.
 
 ## Komendy
 

@@ -17,6 +17,16 @@ export function Button({ variant = 'plain', icon, className = '', children, ...r
   )
 }
 
+/** Wyjście do Polany, wspólnej strony z grami. Tylko na ekranie startowym. */
+export function PolanaLink() {
+  return (
+    <a href="https://kezman9.github.io/" aria-label="Wróć do Polany" title="Wróć do Polany"
+      className="grid size-14 shrink-0 place-items-center self-start rounded-2xl border-2 border-line bg-card text-ink shadow-tile active:translate-y-0.5">
+      <Icon name="home" />
+    </a>
+  )
+}
+
 export function IconButton({ icon, label, className = '', ...rest }: Props & { icon: IconName; label: string }) {
   return (
     <button type="button" aria-label={label} title={label} {...rest}
